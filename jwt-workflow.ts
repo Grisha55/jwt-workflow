@@ -75,4 +75,29 @@ class JWTHandler {
       return false;
     }
   }
+
+  getPayload(token: string): object | null {
+    try {
+      const [, payloadB64] = token.split('.');
+      return JSON.parse(this.base64UrlDecode(payloadB64));
+    } catch (error) {
+      return null;
+    }
+  }
 }
+
+// Example usage
+const jwt = new JWTHandler('your-secret-key');
+
+// Create a token
+const payload = { userId: 123, username: 'gregory_vin' };
+const token = jwt.createToken(payload);
+console.log('Created Token', token);
+
+// Verify token
+const isValid = jwt.verifyToken(token);
+console.log('Token is valid:', isValid);
+
+// Get payload
+const decodedPayload = jwt.getPayload(token);
+console.log('Decoded payload:', decodedPayload);
