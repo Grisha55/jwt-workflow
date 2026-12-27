@@ -1,5 +1,7 @@
 import * as crypto from 'crypto';
 
+const takeNow = () => Math.floor(Date.now() / 1000);
+
 class JWTHandler {
   private readonly secretKey: string;
 
@@ -31,7 +33,7 @@ class JWTHandler {
       typ: 'JWT',
     };
 
-    const now = Math.floor(Date.now() / 1000);
+    const now = takeNow();
     const fullPayload = {
       ...payload,
       iat: now,
@@ -47,5 +49,30 @@ class JWTHandler {
       .digest('base64url');
 
       return `${base64Header}.${base64Payload}.${signature}`;
+  }
+
+  verifyToken(token: string): boolean {
+    try {
+      const [headerB64, payloadB64, signatureB64] = token.split('.');
+
+      // Recreate Signature
+      const expectedSignature = crypto
+        .createHmac('sha256', this.secretKey)
+        .update(`${headerB64}.${payloadB64}`)
+        .digest('base64url');
+
+        // Check signature
+        if (signatureB64 !== expectedSignature) {
+          return false;
+        }
+
+        // Check expiration
+        const payload = JSON.parse(this.base64UrlDecode(payloadB64));
+        const now = takeNow();
+
+        return !payload.exp || payload.exp > now;
+    } catch (error) {
+      return false;
+    }
   }
 }
