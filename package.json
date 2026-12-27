@@ -1,0 +1,27 @@
+{
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  },
+  "name": "jwt-workflow",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies": {
+    "undici-types": "^8.9.0"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Grisha55/jwt-workflow.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Grisha55/jwt-workflow/issues"
+  },
+  "homepage": "https://github.com/Grisha55/jwt-workflow#readme"
+}
